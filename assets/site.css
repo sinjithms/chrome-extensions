@@ -123,7 +123,7 @@ h1,h2,h3{font-family:var(--display);line-height:1.08;letter-spacing:-.025em;marg
 @keyframes scroll{to{transform:translateX(-50%)}}
 
 /* ---------- sections ---------- */
-section{padding:clamp(64px,9vw,120px) 0;scroll-margin-top:80px}
+section{padding:clamp(56px,7vw,96px) 0;scroll-margin-top:80px}
 .eyebrow{display:inline-block;font:600 13px/1 var(--font);letter-spacing:.14em;text-transform:uppercase;color:var(--b1);margin-bottom:16px}
 .head{max-width:720px;margin-bottom:44px}
 .head h2{font-size:clamp(34px,4.6vw,56px)}
@@ -135,7 +135,7 @@ section{padding:clamp(64px,9vw,120px) 0;scroll-margin-top:80px}
 .card::before{content:"";position:absolute;inset:0;background:radial-gradient(420px circle at var(--mx) var(--my),color-mix(in oklab,var(--b2) 22%,transparent),transparent 45%);opacity:0;transition:opacity .35s;pointer-events:none}
 .card:hover{transform:translateY(-4px);border-color:color-mix(in oklab,var(--b2) 45%,var(--line))}
 .card:hover::before{opacity:1}
-.card.wide{grid-column:span 3}
+.bento .s2{grid-column:span 2}.bento .s3{grid-column:span 3}.bento .s4{grid-column:span 4}
 .card h3{font-size:21px;margin:18px 0 8px}
 .card p{color:var(--muted);margin:0;font-size:16px}
 .ico{width:46px;height:46px;border-radius:13px;display:grid;place-items:center;color:var(--on-b);background:linear-gradient(135deg,var(--b1),var(--b2));box-shadow:0 8px 20px -8px var(--b1)}
@@ -270,7 +270,7 @@ footer a{text-decoration:none;color:var(--muted)}footer a:hover{color:var(--fg)}
   .hero .wrap,.steps-wrap,.doc-grid{grid-template-columns:1fr}
   .steps-wrap .head,.toc{position:static}
   .toc{display:none}
-  .bento{grid-template-columns:1fr 1fr}.card,.card.wide{grid-column:span 1}
+  .bento{grid-template-columns:1fr 1fr}.bento .card{grid-column:span 1}
   .principles,.summary{grid-template-columns:1fr}
   .band{grid-template-columns:1fr}
   .float{left:10px;bottom:-22px}
