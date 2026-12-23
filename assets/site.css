@@ -26,8 +26,8 @@
 :root[data-theme="dark"] .brand-termtally{--b1:#f59e0b;--b2:#fbbf24;--b3:#fde68a;--on-b:#1a1205;--blob1:#92400e;--blob2:#9a3412;--blob3:#713f12}
 .brand-deadline-spotter{--b1:#0f766e;--b2:#0d9488;--b3:#99f6e4;--on-b:#fff;--blob1:#5eead4;--blob2:#67e8f9;--blob3:#a7f3d0}
 :root[data-theme="dark"] .brand-deadline-spotter{--b1:#14b8a6;--b2:#2dd4bf;--b3:#99f6e4;--on-b:#04201d;--blob1:#115e59;--blob2:#155e75;--blob3:#065f46}
-.brand-screensweep{--b1:#2563eb;--b2:#0891b2;--b3:#bae6fd;--on-b:#fff;--blob1:#93c5fd;--blob2:#a5f3fc;--blob3:#c7d2fe}
-:root[data-theme="dark"] .brand-screensweep{--b1:#60a5fa;--b2:#22d3ee;--b3:#bae6fd;--on-b:#06121f;--blob1:#1e40af;--blob2:#155e75;--blob3:#3730a3}
+.brand-screensweep{--b1:#5b21b6;--b2:#7c3aed;--b3:#ddd6fe;--on-b:#fff;--blob1:#c4b5fd;--blob2:#f5d0fe;--blob3:#a5b4fc}
+:root[data-theme="dark"] .brand-screensweep{--b1:#a78bfa;--b2:#c4b5fd;--b3:#ede9fe;--on-b:#14092b;--blob1:#4c1d95;--blob2:#701a75;--blob3:#312e81}
 
 *,*::before,*::after{box-sizing:border-box}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;color-scheme:light}
@@ -94,9 +94,9 @@ h1,h2,h3{font-family:var(--display);line-height:1.08;letter-spacing:-.025em;marg
 .hero{padding:clamp(56px,9vw,110px) 0 clamp(40px,6vw,80px)}
 .hero .wrap{display:grid;grid-template-columns:1fr 1.08fr;gap:clamp(32px,5vw,64px);align-items:center}
 .hero h1{font-size:clamp(46px,7.4vw,92px);margin:22px 0 14px}
-.grad{background:linear-gradient(100deg,var(--fg) 10%,var(--b1) 55%,var(--b2) 90%);background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 8s linear infinite}
+.grad{background:linear-gradient(100deg,var(--b1) 0%,var(--b2) 50%,var(--b1) 100%);background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 8s linear infinite}
 @keyframes shine{to{background-position:200% center}}
-.tagline{font-family:var(--display);font-size:clamp(21px,2.3vw,27px);font-weight:600;letter-spacing:-.015em;margin:0 0 16px}
+.tagline{line-height:1.3;font-family:var(--display);font-size:clamp(21px,2.3vw,27px);font-weight:600;letter-spacing:-.015em;margin:0 0 16px}
 .lead{color:var(--muted);font-size:18px;max-width:56ch}
 .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px;align-items:center}
 .soon{font-size:14px;color:var(--muted);display:inline-flex;align-items:center;gap:8px}
