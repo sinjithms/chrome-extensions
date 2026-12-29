@@ -28,6 +28,8 @@
 :root[data-theme="dark"] .brand-deadline-spotter{--b1:#14b8a6;--b2:#2dd4bf;--b3:#99f6e4;--on-b:#04201d;--blob1:#115e59;--blob2:#155e75;--blob3:#065f46}
 .brand-screensweep{--b1:#5b21b6;--b2:#7c3aed;--b3:#ddd6fe;--on-b:#fff;--blob1:#c4b5fd;--blob2:#f5d0fe;--blob3:#a5b4fc}
 :root[data-theme="dark"] .brand-screensweep{--b1:#a78bfa;--b2:#c4b5fd;--b3:#ede9fe;--on-b:#14092b;--blob1:#4c1d95;--blob2:#701a75;--blob3:#312e81}
+.brand-kitewire{--b1:#0369a1;--b2:#0ea5e9;--b3:#bae6fd;--on-b:#fff;--blob1:#7dd3fc;--blob2:#99f6e4;--blob3:#c4b5fd}
+:root[data-theme="dark"] .brand-kitewire{--b1:#38bdf8;--b2:#7dd3fc;--b3:#e0f2fe;--on-b:#04131f;--blob1:#0c4a6e;--blob2:#134e4a;--blob3:#312e81}
 
 *,*::before,*::after{box-sizing:border-box}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;color-scheme:light}
