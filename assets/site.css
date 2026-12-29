@@ -32,6 +32,8 @@
 :root[data-theme="dark"] .brand-kitewire{--b1:#38bdf8;--b2:#7dd3fc;--b3:#e0f2fe;--on-b:#04131f;--blob1:#0c4a6e;--blob2:#134e4a;--blob3:#312e81}
 .brand-skip-maestro{--b1:#9b1236;--b2:#c81e45;--b3:#fecdd3;--on-b:#fff;--blob1:#fda4af;--blob2:#fecaca;--blob3:#f9a8d4}
 :root[data-theme="dark"] .brand-skip-maestro{--b1:#fb7185;--b2:#fda4af;--b3:#ffe4e6;--on-b:#2a0610;--blob1:#7a1430;--blob2:#4a0d1e;--blob3:#881337}
+.brand-screenfold{--b1:#5b4bf0;--b2:#7c6cff;--b3:#ddd6fe;--on-b:#fff;--blob1:#c4b5fd;--blob2:#99f6e4;--blob3:#a5b4fc}
+:root[data-theme="dark"] .brand-screenfold{--b1:#8b7dff;--b2:#a79cff;--b3:#ede9fe;--on-b:#0c0a24;--blob1:#312e81;--blob2:#134e4a;--blob3:#3730a3}
 
 *,*::before,*::after{box-sizing:border-box}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;color-scheme:light}
