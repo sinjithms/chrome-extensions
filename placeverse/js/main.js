@@ -255,7 +255,7 @@ function confirmPlace() {
   const r = place(S.town, t, mode.x, mode.z);
   save(S); sfx.good(); view.refresh(S.town); view.pop(r.index);
   // Roads and trees: keep going, so you can lay a few in a row.
-  if ((t === 'road' || t === 'tree') && S.coins >= cost) {
+  if ((t === 'road' || t === 'tree') && S.coins >= cost && !stageReady()) {
     const spot = bestSpot(t);
     if (spot) { mode.x = spot.x; mode.z = spot.z; view.setGhost(t, spot.x, spot.z, modeOk(), S.town.homeLevel); render(); return; }
   }
