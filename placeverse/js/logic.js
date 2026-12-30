@@ -45,27 +45,24 @@ export function wordPuzzle(city, seed) {
 }
 
 // Quiz: four questions built from the city data, so facts stay consistent.
+const ENGLISH = c => /English|Singlish/.test(c.lang);
 export function quizPuzzle(city, seed) {
   const r = rng(seed);
   const others = shuffle(CITIES.filter(c => c.id !== city.id), r);
-  const pick3 = (key) => shuffle([city[key], others[0][key], others[1][key]], r);
-  const qs = [
-    { q: `Which dish is a favourite in ${city.name}?`, options: pick3('food'), answer: city.food },
-    { q: `How might someone greet you in ${city.name}?`, options: shuffle([city.hello, others[2].hello, others[3].hello], r), answer: city.hello },
-    { q: `Which landmark is in ${city.name}?`, options: shuffle([city.landmark, others[4].landmark, others[5].landmark], r), answer: city.landmark },
-    { q: `Which nickname belongs to ${city.name}?`, options: shuffle([city.nick, others[6].nick, others[7].nick], r), answer: city.nick },
-  ];
-  // Options must be distinct (two cities can share a greeting).
-  for (const q of qs) {
-    const seen = new Set();
-    q.options = q.options.filter(o => !seen.has(o) && seen.add(o));
-    let k = 8;
-    while (q.options.length < 3 && k < others.length) {
-      const alt = q.q.startsWith('How') ? others[k].hello : q.q.startsWith('Which dish') ? others[k].food : q.q.startsWith('Which landmark') ? others[k].landmark : others[k].nick;
-      if (!q.options.includes(alt)) q.options.push(alt);
-      k++;
-    }
+  const pick = (key, pool) => {
+    const opts = [city[key]];
+    for (const o of pool) { if (opts.length >= 3) break; if (!opts.includes(o[key])) opts.push(o[key]); }
+    return shuffle(opts, r);
+  };
+  const qs = [{ q: `Which dish is a favourite in ${city.name}?`, options: pick('food', others), answer: city.food }];
+  if (ENGLISH(city)) {
+    // A greeting quiz is unfair for English-speaking cities ("hello" works everywhere), so ask the country.
+    qs.push({ q: `Which country is ${city.name} in?`, options: pick('country', others), answer: city.country });
+  } else {
+    qs.push({ q: `How might someone greet you in ${city.name}?`, options: pick('hello', others.filter(o => !ENGLISH(o) && o.country !== city.country)), answer: city.hello });
   }
+  qs.push({ q: `Which landmark is in ${city.name}?`, options: pick('landmark', others.slice(2)), answer: city.landmark });
+  qs.push({ q: `Which nickname belongs to ${city.name}?`, options: pick('nick', others.slice(4)), answer: city.nick });
   return { questions: qs };
 }
 

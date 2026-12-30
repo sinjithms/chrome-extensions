@@ -322,7 +322,7 @@ function quizGame(pc, finish) {
       ok ? sfx.good() : sfx.bad();
       setTimeout(() => { i++; if (i < Q.length) draw(); else finish({ answers }); }, 800);
     } }, o)));
-    box.append(h('div', { class: 'card' }, h('div', { class: 'dots' }, Q.map((_, k) => h('i', { class: k <= i ? 'on' : '' }))), h('div', { class: 'quizq' }, q.q), opts));
+    box.append(h('div', { class: 'pcard', style: 'margin-bottom:12px' }, postcardArt(pc.city, 600, 260, true, false)), h('div', { class: 'card' }, h('div', { class: 'dots' }, Q.map((_, k) => h('i', { class: k <= i ? 'on' : '' }))), h('div', { class: 'quizq' }, q.q), opts));
   };
   draw();
   return box;
@@ -445,7 +445,7 @@ function playChallenge(ch, token) {
   ui.innerHTML = ''; ui.append(el);
   const draw = () => {
     body.innerHTML = '';
-    body.append(h('p', { class: 'note', style: 'margin-top:0' }, `${ch.nick} sent you a challenge${ch.home ? ` (they're from ${cityById(ch.home).name})` : ''}. Fewer clues, more points.`),
+    body.append(h('p', { class: 'note', style: 'margin-top:0' }, `${ch.nick} sent you a challenge. Fewer clues, more points.`),
       h('div', { class: 'scene' }, sceneArt(ch.scene, 640, 360), h('span', { class: 'q' }, `${ch.clues.length} clue${ch.clues.length > 1 ? 's' : ''}`)));
     ch.clues.slice(0, shown).forEach((k, i) => body.append(h('div', { class: 'clue' }, h('span', { class: 'n' }, String(i + 1)), h('span', {}, clueText(city, k)))));
     if (guessed == null) {
@@ -531,7 +531,7 @@ function citiesSheet() {
         h('span', { class: 'score' }, String(Math.round(c.avg)))))));
   } else {
     body.append(h('div', { class: 'card' }, h('div', { class: 'eyebrow' }, 'City rankings'),
-      h('p', { class: 'note' }, api.online() ? 'No scores yet today. Play the postcard to put your city on the board.' : 'City boards switch on when the game server goes live. Your points are saved on this phone and will count from then on.'),
+      h('p', { class: 'note' }, api.online() ? 'No scores yet today. Play the postcard to put your city on the board.' : 'City boards switch on when the game server goes live. Until then, every point still grows your place.'),
       h('p', { class: 'note' }, 'Cities are ranked by average points per active player, so small cities can beat big ones.')));
   }
   return el;
@@ -602,4 +602,6 @@ function confirmClear() { // two taps instead of a browser dialog
 // ---------------- start ----------------
 loadCities();
 boot();
+// A new challenge or visit link opened while the game is already open in this tab.
+window.addEventListener('hashchange', () => { if (/#(c|p)=/.test(location.hash)) location.reload(); });
 window.__pv = { S, setTab, render }; // for tests
