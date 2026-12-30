@@ -177,9 +177,14 @@ function cityPicker(selected, onPick) {
 const randomNick = () => `${NICK_A[Math.floor(Math.random() * NICK_A.length)]} ${NICK_B[Math.floor(Math.random() * NICK_B.length)]} ${Math.floor(Math.random() * 90) + 10}`;
 
 // ---------------- points and level-ups ----------------
+function refreshChrome() { // keep the top bar and tabs in step with new points
+  const oldHud = ui.querySelector('.hud'); if (oldHud) oldHud.replaceWith(hud());
+  const oldNav = ui.querySelector('.nav'); if (oldNav) oldNav.replaceWith(nav());
+}
 function award(n, reason) {
   const before = levelFor(S.points).index;
   const res = addPoints(S, n);
+  refreshChrome();
   if (view) view.setLabel(S.nick, LEVELS[levelFor(S.points).index].name);
   if (res.levelUp) {
     sfx.level();
@@ -241,7 +246,7 @@ function puzzle(pc, practice, body) {
       return;
     }
     const entry = { day: pc.day, type: pc.type, city: pc.city.id, cells, seconds, points, answer: result.answer || null };
-    S.history.push(entry); save(S);
+    S.history.push(entry); save(S); refreshChrome();
     api.sendScore(S, pc.day, 'postcard', points).then(() => loadCities());
     sfx.win(); award(points, null);
     body.innerHTML = ''; body.append(resultView(pc, entry, true), practiceBlock());
@@ -325,7 +330,7 @@ function quizGame(pc, finish) {
 
 function slideGame(pc, finish) {
   let tiles = slidePuzzle(pc.seed).tiles, moves = 0;
-  const art = postcardArt(pc.city, 600, 600).toDataURL('image/png');
+  const art = postcardArt(pc.city, 600, 600, true, false).toDataURL('image/png');
   const grid = h('div', { class: 'slide', role: 'grid', 'aria-label': 'Picture puzzle' });
   const count = h('div', { class: 'note', style: 'text-align:center;margin-top:10px' }, 'Tap a tile next to the gap. Moves: 0');
   const draw = () => {

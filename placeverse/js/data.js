@@ -2,7 +2,7 @@
 
 export const CITIES = [
   { id: 'kochi', name: 'Kochi', country: 'India', region: 'Kerala', hello: 'Namaskaram', lang: 'Malayalam',
-    nick: 'Queen of the Arabian Sea', landmark: 'Chinese fishing nets of Fort Kochi', food: 'Appam', foodNote: 'lacy rice pancakes, often with stew',
+    nick: 'Queen of the Arabian Sea', landmark: 'Chinese fishing nets by the sea', food: 'Appam', foodNote: 'lacy rice pancakes, often with stew',
     sig: 'nets', sky: ['#ffd29a', '#7cc6c9'], ground: '#7fbf6a', accent: '#e8704a' },
   { id: 'bengaluru', name: 'Bengaluru', country: 'India', region: 'Karnataka', hello: 'Namaskara', lang: 'Kannada',
     nick: 'Garden City', landmark: 'Lalbagh glasshouse', food: 'Bisibelebath', foodNote: 'spiced rice and lentils',

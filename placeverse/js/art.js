@@ -68,7 +68,7 @@ function landmark(g, sig, cx, base, s, color) {
 }
 
 // Postcard art for a city (used by the slide puzzle and the result card).
-export function postcardArt(city, w = 600, h = 600, withName = true) {
+export function postcardArt(city, w = 600, h = 600, withName = true, perforate = true) {
   const [c, g] = ctx(w, h);
   sky(g, w, h, city.sky[0], city.sky[1]);
   sun(g, w * 0.74, h * 0.3, w * 0.07);
@@ -80,10 +80,12 @@ export function postcardArt(city, w = 600, h = 600, withName = true) {
   if (withName) {
     g.fillStyle = '#ffffff'; g.font = `800 ${Math.round(w * 0.1)}px Bricolage, system-ui, sans-serif`;
     g.textAlign = 'left'; g.shadowColor = 'rgba(29,35,64,0.35)'; g.shadowBlur = w * 0.02;
-    g.fillText(city.name, w * 0.07, h * 0.17);
+    const top = Math.max(h * 0.06, w * 0.06);
+    g.fillText(city.name, w * 0.07, top + w * 0.045 + w * 0.095);
     g.font = `600 ${Math.round(w * 0.04)}px Inter, system-ui, sans-serif`; g.shadowBlur = 0;
-    g.fillText('Greetings from', w * 0.075, h * 0.075 + w * 0.01);
+    g.fillText('Greetings from', w * 0.075, top + w * 0.035);
   }
+  if (!perforate) return c;
   // perforated stamp edge
   g.globalCompositeOperation = 'destination-out';
   const step = w / 20;
