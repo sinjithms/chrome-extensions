@@ -12,21 +12,21 @@ export function mat(color, opts = {}) {
   }
   return mats.get(key);
 }
-function mesh(geo, material, x = 0, y = 0, z = 0, cast = true) {
+export function mesh(geo, material, x = 0, y = 0, z = 0, cast = true) {
   const m = new THREE.Mesh(geo, material);
   m.position.set(x, y, z); m.castShadow = cast; m.receiveShadow = true;
   return m;
 }
-const put = (g, m) => { g.add(m); return m; };
-const box = (w, h, d, c, x, y, z, o) => mesh(new THREE.BoxGeometry(w, h, d), mat(c, o), x, y + h / 2, z);
-const cyl = (rt, rb, h, c, x, y, z, seg = 8, o) => mesh(new THREE.CylinderGeometry(rt, rb, h, seg), mat(c, o), x, y + h / 2, z);
-const cone = (r, h, c, x, y, z, seg = 8, o) => mesh(new THREE.ConeGeometry(r, h, seg), mat(c, o), x, y + h / 2, z);
-const sphere = (r, c, x, y, z, o, w = 8, h = 6) => mesh(new THREE.SphereGeometry(r, w, h), mat(c, o), x, y, z);
-function dome(r, c, x, y, z, o) {
+export const put = (g, m) => { g.add(m); return m; };
+export const box = (w, h, d, c, x, y, z, o) => mesh(new THREE.BoxGeometry(w, h, d), mat(c, o), x, y + h / 2, z);
+export const cyl = (rt, rb, h, c, x, y, z, seg = 8, o) => mesh(new THREE.CylinderGeometry(rt, rb, h, seg), mat(c, o), x, y + h / 2, z);
+export const cone = (r, h, c, x, y, z, seg = 8, o) => mesh(new THREE.ConeGeometry(r, h, seg), mat(c, o), x, y + h / 2, z);
+export const sphere = (r, c, x, y, z, o, w = 8, h = 6) => mesh(new THREE.SphereGeometry(r, w, h), mat(c, o), x, y, z);
+export function dome(r, c, x, y, z, o) {
   const m = mesh(new THREE.SphereGeometry(r, 12, 6, 0, Math.PI * 2, 0, Math.PI / 2), mat(c, o), x, y, z);
   return m;
 }
-function gable(w, h, d, c, x, y, z) { // triangular roof along x
+export function gable(w, h, d, c, x, y, z) { // triangular roof along x
   const s = new THREE.Shape();
   s.moveTo(-d / 2, 0); s.lineTo(d / 2, 0); s.lineTo(0, h); s.closePath();
   const g = new THREE.ExtrudeGeometry(s, { depth: w, bevelEnabled: false });
@@ -41,7 +41,7 @@ function roundedRect(w, d, r) {
   s.lineTo(x, y + r); s.quadraticCurveTo(x, y, x + r, y);
   return s;
 }
-function slab(w, d, r, h, c, y, o) {
+export function slab(w, d, r, h, c, y, o) {
   const g = new THREE.ExtrudeGeometry(roundedRect(w, d, r), { depth: h, bevelEnabled: true, bevelSize: 0.12, bevelThickness: 0.12, bevelSegments: 2, curveSegments: 6 });
   g.rotateX(-Math.PI / 2);
   return mesh(g, mat(c, o), 0, y, 0, false);
@@ -55,12 +55,12 @@ function archShape(w, h, ow, oh) { // block with an arched opening
   s.holes.push(hole);
   return s;
 }
-function archBlock(w, h, d, ow, oh, c, x, y, z) {
+export function archBlock(w, h, d, ow, oh, c, x, y, z) {
   const g = new THREE.ExtrudeGeometry(archShape(w, h, ow, oh), { depth: d, bevelEnabled: false, curveSegments: 10 });
   g.translate(0, 0, -d / 2);
   return mesh(g, mat(c), x, y, z);
 }
-function tree(x, z, s = 1, kind = 0, y = 0) {
+export function tree(x, z, s = 1, kind = 0, y = 0) {
   const g = new THREE.Group();
   if (kind === 2) { // palm
     g.add(cyl(0.07 * s, 0.1 * s, 1.5 * s, '#9b7653', 0, 0, 0, 5));
@@ -150,7 +150,7 @@ export function buildHome(level, accent = '#e8704a') {
 }
 
 // ---------------- signature landmarks ----------------
-function signature(sig, accent) {
+export function signature(sig, accent) {
   const g = new THREE.Group();
   const sand = '#e8d3a8', white = '#f7f3ea', stone = '#d9c3a0';
   switch (sig) {
