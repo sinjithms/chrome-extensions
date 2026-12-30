@@ -1,6 +1,6 @@
 // Offline support for the web game: always try the network first so updates arrive at once,
 // and fall back to the saved copy when offline. Bump VERSION on every release.
-const VERSION = 'pv-0.1.2';
+const VERSION = 'pv-0.1.3';
 const FILES = ['./', 'index.html', 'style.css', 'manifest.webmanifest', 'privacy.html',
   'js/main.js', 'js/data.js', 'js/logic.js', 'js/state.js', 'js/api.js', 'js/config.js', 'js/city3d.js', 'js/view3d.js', 'js/art.js', 'js/ui.js', 'js/sfx.js',
   'vendor/three.module.js', 'fonts/inter-latin-wght-normal.woff2', 'fonts/bricolage-grotesque-latin-wght-normal.woff2',

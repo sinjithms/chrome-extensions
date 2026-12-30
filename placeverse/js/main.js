@@ -25,33 +25,39 @@ const baseUrl = () => (SHARE_BASE || (location.origin + location.pathname)).repl
 
 // ---------------- boot ----------------
 async function boot() {
+  const hash = new URLSearchParams(location.hash.slice(1));
+  const c = hash.get('c'), p = hash.get('p');
+  if (c || p) history.replaceState(null, '', location.pathname);
+  if (p) { const v = decodeVisit(p); if (v) visiting = v; }
+  // Show the screens straight away; the 3D city loads behind them.
+  fallbackArt();
+  let ch = null;
+  if (c) { ch = decodeChallenge(c); if (ch) playChallenge(ch, c); else toast('That challenge link looks broken'); }
+  if (!ch) { if (visiting) renderVisit(); else if (!S.onboarded) onboarding(); else render(); }
+  if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
   try {
     const { CityView } = await import('./view3d.js');
     view = new CityView($('#world'));
     view.onHomeTap = () => { sfx.tap(); showHomePop(); };
+    $('#world').style.backgroundImage = '';
+    refreshMap(true);
+    if (visiting) view.flyToHome();
   } catch (e) {
     threeError = (e && (e.message || String(e))) || 'unknown';
-    $('#world').style.background = 'linear-gradient(#ffd9a8,#8cc6e6)';
   }
-  const hash = new URLSearchParams(location.hash.slice(1));
-  const c = hash.get('c'), p = hash.get('p');
-  if (c) history.replaceState(null, '', location.pathname);
-  if (p) history.replaceState(null, '', location.pathname);
-  if (p) { const v = decodeVisit(p); if (v) visiting = v; }
-  refreshMap(true);
-  if (c) {
-    const ch = decodeChallenge(c);
-    if (ch) return playChallenge(ch, c);
-    toast('That challenge link looks broken');
-  }
-  if (visiting) return renderVisit();
-  if (!S.onboarded) return onboarding();
-  render();
-  if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
+}
+
+// When 3D isn't available (old phones, some browsers), show a picture of the same city
+// drawn by the game's own 3D engine (tools/render_fallbacks.sh).
+function fallbackArt() {
+  const cityId = visiting ? visiting.live : mapCity;
+  const lvl = visiting ? visiting.level : levelFor(S.points).index;
+  const w = $('#world');
+  w.style.background = `#8cc6e6 url(fallback/${cityId}-${lvl}.jpg) center / cover no-repeat`;
 }
 
 function refreshMap(intro = false) {
-  if (!view) return;
+  if (!view) return fallbackArt();
   const cityId = visiting ? visiting.live : mapCity;
   const city = cityById(cityId);
   const lvl = visiting ? visiting.level : levelFor(S.points).index;
@@ -177,7 +183,7 @@ function award(n, reason) {
   if (view) view.setLabel(S.nick, LEVELS[levelFor(S.points).index].name);
   if (res.levelUp) {
     sfx.level();
-    if (view && (mapCity === S.live || mapCity === S.home)) view.setLevel(res.level);
+    if (view && (mapCity === S.live || mapCity === S.home)) view.setLevel(res.level); else if (!view) fallbackArt();
     const L = LEVELS[res.level];
     const box = h('div', { class: 'levelup' }, h('div', {}, 'Your place grew!', h('b', {}, `${LEVELS[before].name} → ${L.name}`)));
     ui.append(box); setTimeout(() => box.remove(), 2700);

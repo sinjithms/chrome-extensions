@@ -15,7 +15,7 @@ export class CityView {
     this.renderer.toneMappingExposure = 1.05;
     this.renderer.outputColorSpace = THREE.SRGBColorSpace;
     this.camera = new THREE.PerspectiveCamera(40, 1, 0.1, 200);
-    this.target = new THREE.Vector3(0, -0.5, 0.8);
+    this.target = new THREE.Vector3(-1.3, -0.5, 0.05);
     this.baseDist = 37;
     this.orbit = { yaw: -0.52, pitch: 0.74, dist: 37, goalDist: 37, goalYaw: -0.52 };
     this.clock = new THREE.Clock();
@@ -54,7 +54,7 @@ export class CityView {
   }
 
   flyToHome() { this.orbit.goalDist = 22; this.orbit.goalYaw = -0.25; this.target.set(0, 0.5, 4.5); this.idle = 0; }
-  flyOut() { this.orbit.goalDist = this.baseDist; this.orbit.goalYaw = -0.52; this.target.set(0, -0.5, 0.8); }
+  flyOut() { this.orbit.goalDist = this.baseDist; this.orbit.goalYaw = -0.52; this.target.set(-1.3, -0.5, 0.05); }
   intro() { this.orbit.dist = 70; this.orbit.yaw = -1.4; this.flyOut(); }
 
   burst() { // golden sparkles above the home
@@ -80,7 +80,7 @@ export class CityView {
     this.camera.fov = aspect < 0.7 ? 40 : 30;
     this.camera.updateProjectionMatrix();
     // Narrow phones: step back so the whole island fits across the screen.
-    const nb = 37 * Math.pow(Math.max(1, 0.62 / aspect), 0.85);
+    const nb = 37 * Math.pow(Math.max(1, 0.62 / aspect), 1.7);
     if (Math.abs(nb - this.baseDist) > 0.5) { if (this.orbit.goalDist === this.baseDist) this.orbit.goalDist = nb; this.baseDist = nb; }
   }
 
