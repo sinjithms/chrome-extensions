@@ -14,6 +14,7 @@ import { SHARE_BASE } from './config.js';
 const S = load();
 setSound(S.sound);
 const ui = $('#ui');
+let threeError = null;
 let view = null; // CityView, loaded lazily so the UI shows even if WebGL fails
 let tab = 'home', mapCity = S.live || S.home || 'kochi', visiting = null, pendingReveal = null;
 const today = () => dayNumber();
@@ -29,6 +30,7 @@ async function boot() {
     view = new CityView($('#world'));
     view.onHomeTap = () => { sfx.tap(); showHomePop(); };
   } catch (e) {
+    threeError = (e && (e.message || String(e))) || 'unknown';
     $('#world').style.background = 'linear-gradient(#ffd9a8,#8cc6e6)';
   }
   const hash = new URLSearchParams(location.hash.slice(1));
@@ -576,7 +578,8 @@ function settings() {
       h('p', { class: 'note' }, 'No account, no location, no ads, no tracking. Your progress stays on this phone. When city boards are live, only your game name, your two cities and your scores are sent.'),
       h('a', { href: 'privacy.html', target: '_blank', rel: 'noopener' }, 'Privacy policy')),
     h('div', { class: 'card' }, h('button', { class: 'btn ghost', onclick: () => { if (confirmClear()) { localStorage.clear(); location.reload(); } } }, 'Delete my progress')),
-    h('p', { class: 'note', style: 'text-align:center' }, 'Placeverse 0.1 · three.js (MIT) · Inter and Bricolage Grotesque fonts (OFL)'));
+    h('p', { class: 'note', style: 'text-align:center' }, `Placeverse 0.1 · 3D ${view ? 'on' : 'off' + (threeError ? ' (' + threeError.slice(0, 120) + ')' : '')}`),
+    h('p', { class: 'note', style: 'text-align:center' }, 'three.js (MIT) · Inter and Bricolage Grotesque fonts (OFL)'));
   ui.innerHTML = ''; ui.append(hud(), el);
 }
 let clearArmed = 0;
