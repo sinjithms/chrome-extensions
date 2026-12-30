@@ -25,9 +25,12 @@ export class FlatView {
   layout() {
     const r = this.canvas.getBoundingClientRect(), dpr = Math.min(2, window.devicePixelRatio || 1);
     const W = r.width || window.innerWidth, H = r.height || window.innerHeight;
-    if (this.canvas.width !== Math.round(W * dpr)) { this.canvas.width = Math.round(W * dpr); this.canvas.height = Math.round(H * dpr); }
-    const cell = Math.floor(Math.min(W - 16, (H - 290)) / GRID);
-    return { dpr, W, H, cell, ox: (W - cell * GRID) / 2, oy: 150 + Math.max(0, (H - 290 - cell * GRID) / 2) };
+    if (this.canvas.width !== Math.round(W * dpr) || this.canvas.height !== Math.round(H * dpr)) { this.canvas.width = Math.round(W * dpr); this.canvas.height = Math.round(H * dpr); }
+    // Zoom to your land plus one row of wild land around it, so tiles stay big and easy to tap.
+    const b = bounds(this.town ? this.town.ring : 0), r0 = Math.max(0, b.lo - 1), r1 = Math.min(GRID - 1, b.hi + 1), n = r1 - r0 + 1;
+    const top = 160, bottom = 190;
+    const cell = Math.floor(Math.min((W - 24) / n, (H - top - bottom) / n));
+    return { dpr, W, H, cell, ox: (W - cell * n) / 2 - r0 * cell, oy: top + Math.max(0, (H - top - bottom - cell * n) / 2) - r0 * cell };
   }
   screenOf(x, z) { const L = this.layout(), r = this.canvas.getBoundingClientRect(); return { x: r.left + L.ox + (x + 0.5) * L.cell, y: r.top + L.oy + (z + 0.2) * L.cell }; }
   draw() {
@@ -39,7 +42,9 @@ export class FlatView {
     g.fillStyle = '#e6cf9a'; rr(g, ox - 10, oy - 10, cell * GRID + 20, cell * GRID + 20, 22); g.fill();
     g.fillStyle = '#6fae5f'; rr(g, ox - 4, oy - 4, cell * GRID + 8, cell * GRID + 8, 16); g.fill();
     const b = bounds(this.town.ring);
-    g.fillStyle = this.city.ground; rr(g, ox + b.lo * cell, oy + b.lo * cell, (b.hi - b.lo + 1) * cell, (b.hi - b.lo + 1) * cell, 10); g.fill();
+    g.font = `${Math.round(cell * 0.6)}px system-ui, sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle';
+    for (let x = 0; x < GRID; x++) for (let z = 0; z < GRID; z++) if ((x < b.lo || x > b.hi || z < b.lo || z > b.hi) && ((x * 7 + z * 13) % 5 === 0)) g.fillText('🌲', ox + (x + 0.5) * cell, oy + (z + 0.5) * cell);
+    g.fillStyle = '#93d36c'; rr(g, ox + b.lo * cell, oy + b.lo * cell, (b.hi - b.lo + 1) * cell, (b.hi - b.lo + 1) * cell, 10); g.fill();
     g.strokeStyle = 'rgba(255,255,255,.35)'; g.lineWidth = 1;
     for (let i = b.lo; i <= b.hi + 1; i++) {
       g.beginPath(); g.moveTo(ox + i * cell, oy + b.lo * cell); g.lineTo(ox + i * cell, oy + (b.hi + 1) * cell); g.stroke();
@@ -58,8 +63,9 @@ export class FlatView {
     this.town.items.forEach((it, i) => tile(it.t, it.x, it.z, 1, i));
     if (this.ghostState) {
       const { type, x, z, ok } = this.ghostState, T = TYPES[type];
-      g.fillStyle = ok ? 'rgba(63,185,107,.55)' : 'rgba(255,90,74,.55)'; rr(g, ox + x * cell, oy + z * cell, T.w * cell, T.d * cell, 8); g.fill();
-      tile(type, x, z, 0.8);
+      g.fillStyle = ok ? 'rgba(63,185,107,.6)' : 'rgba(255,90,74,.6)'; rr(g, ox + x * cell, oy + z * cell, T.w * cell, T.d * cell, 8); g.fill();
+      tile(type, x, z, 0.9);
+      g.strokeStyle = ok ? '#1f8443' : '#c23a22'; g.lineWidth = 4; g.setLineDash([8, 6]); rr(g, ox + x * cell + 2, oy + z * cell + 2, T.w * cell - 4, T.d * cell - 4, 8); g.stroke(); g.setLineDash([]);
     }
   }
   _tap(px, py) {

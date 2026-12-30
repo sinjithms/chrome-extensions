@@ -68,7 +68,7 @@ button:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
 .nav .dot { position: absolute; top: 4px; right: 12px; width: 14px; height: 14px; border-radius: 50%; background: var(--coral); border: 3px solid #fff; }
 
 /* build shop */
-.buildsheet { top: auto; max-height: 72%; }
+.sheet.buildsheet { top: auto; max-height: 74%; }
 .shop { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
 .item { display: grid; justify-items: center; align-content: start; gap: 2px; padding: 12px 6px 10px; border-radius: 20px; background: #fff; box-shadow: 0 4px 0 #e3dbcc; text-align: center; position: relative; }
 .item:active { transform: translateY(3px); box-shadow: 0 1px 0 #e3dbcc; }

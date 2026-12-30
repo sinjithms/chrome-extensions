@@ -125,12 +125,12 @@ function claimStage() {
   const st = currentStage(); if (!st) return;
   if (!stageProgress(st, S.town, S.prog, S.stageBase).done) return;
   S.stage++; S.stageBase = stageBase(currentStage(), S.town, S.prog);
+  render();
   gain(st.reward, null); sfx.level(); save(S);
   const next = currentStage();
   const box = h('div', { class: 'levelup' }, h('div', {}, `Stage ${S.stage} done!`, h('b', {}, `+${st.reward} coins`), next ? h('span', {}, `Next: ${next.goal}`) : null));
   ui.append(box); setTimeout(() => box.remove(), 2600);
   if (view) view.burst();
-  render();
 }
 // Stage checks after anything changes; the card glows when a stage is ready to claim.
 function stageReady() { const st = currentStage(); return st && stageProgress(st, S.town, S.prog, S.stageBase).done; }
